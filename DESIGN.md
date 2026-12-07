@@ -23,7 +23,11 @@ Rplanner dibaca seperti papan informasi KRL / TransJakarta: panel enamel putih, 
 | `in` / `out` / `warn` | `#007D50` / `#C8201C` / `#A86200` | `#3DD68C` / `#FF766A` / `#F2B24C` | uang masuk / keluar / peringatan, selalu disertai tanda +/− |
 | `ink` / `ink-2` | `#0E1B2C` / `#48566A` | `#E8EEF6` / `#9DAABB` | teks utama / sekunder |
 
-Teks di atas `action` selalu `text-rp-on-action` (tinta), tidak pernah putih. Tidak ada gradien; warna dipakai sebagai bidang penuh (panel tinta, pita jalur), bukan aksen yang ditabur.
+Teks di atas `action` selalu `text-rp-on-action` (tinta), tidak pernah putih. Panel dan tombol berwarna solid; gradien hanya di latar aplikasi (lihat Latar). Warna dipakai sebagai bidang penuh (panel tinta, pita jalur), bukan aksen yang ditabur.
+
+## Latar (`TransitBackdrop`)
+
+Di belakang semua layar: gradien lembut (sorot `royal` di kanan atas, sentuhan `action` di kiri bawah, `mist` ke `canvas` dari atas) ditambah potongan peta jalur SVG: rel 14px berwarna jalur dengan belokan 45°, stasiun bulat, satu stasiun transit kotak. Opasitas 28–30%, fixed, tidak bisa disentuh, tidak dicetak. Panel di atasnya tetap solid supaya angka tetap terbaca.
 
 ## Warna jalur kategori (`src/lib/lines.ts`)
 
