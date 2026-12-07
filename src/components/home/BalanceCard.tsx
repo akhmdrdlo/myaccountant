@@ -48,19 +48,14 @@ interface BalanceCardProps {
     breakdown?: { cash: number; bank: number };
 }
 
-/** Kartu saldo: gradien navy→royal dengan sorot langit, potongan diagonal (bentuk logo), pita samping. */
+/** Saldo di atas latar gradien beranda (lihat Layout hero): pemilih dompet, saldo, pita pintasan Budget. */
 export const BalanceCard = ({ name, balance, loading, visible, onToggleVisible, picker, onSetBudget, breakdown }: BalanceCardProps) => {
     const shown = useCountUp(balance);
     return (
-        <section aria-label={`Saldo ${name}`} className="rp-enter relative z-20 rounded-[22px] text-white shadow-rp-2 bg-[linear-gradient(135deg,#0B3C7A_0%,#14489A_55%,#1F5FDB_100%)]">
-            {/* Sorot lembut + potongan diagonal, dipotong oleh kartu */}
-            <div aria-hidden className="absolute inset-0 overflow-hidden rounded-[22px] pointer-events-none">
-                <div className="absolute -top-16 -right-10 w-56 h-56 rounded-full bg-[radial-gradient(circle,rgba(90,176,228,.55),transparent_65%)]" />
-                <div className="absolute top-0 right-0 w-36 h-full bg-white/[.06]" style={{ clipPath: 'polygon(55% 0, 100% 0, 100% 70%, 20% 100%, 0 100%)' }} />
-            </div>
+        <section aria-label={`Saldo ${name}`} className="rp-enter relative z-20 text-white">
 
             <div className="relative flex">
-                <div className="flex-1 min-w-0 p-5 pr-3">
+                <div className="flex-1 min-w-0 py-2 pr-3">
                     <div className="flex items-center justify-between gap-2">
                         {picker}
                         <button onClick={onToggleVisible} aria-label={visible ? 'Sembunyikan saldo' : 'Tampilkan saldo'} aria-pressed={visible}
@@ -90,7 +85,7 @@ export const BalanceCard = ({ name, balance, loading, visible, onToggleVisible, 
                 {/* Pita samping seperti kantong kartu: pintasan atur budget */}
                 {onSetBudget && (
                     <button onClick={onSetBudget} aria-label="Atur budget"
-                        className="rp-press m-3 ml-0 w-14 shrink-0 rounded-2xl bg-[#CFE8F7] text-[#0B3C7A] flex flex-col items-center justify-center gap-1.5 text-xs font-bold leading-tight">
+                        className="rp-press my-2 w-14 shrink-0 rounded-2xl bg-[#CFE8F7] text-[#0B3C7A] flex flex-col items-center justify-center gap-1.5 text-xs font-bold leading-tight">
                         <PieChart className="w-5 h-5" />
                         Budget
                     </button>

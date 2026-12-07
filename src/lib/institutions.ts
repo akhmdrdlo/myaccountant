@@ -68,8 +68,13 @@ export const INSTITUTIONS: Institution[] = [
 
 /** id institusi yang punya file logo di public/logos/<id>.svg */
 // Logo resmi dari Wikimedia Commons (public/logos/<id>.svg); sisanya memakai lencana warna
-export const LOGO_FILES = new Set<string>([
-    'bca', 'bri', 'mandiri', 'bni', 'btn', 'cimb', 'danamon', 'ocbc', 'panin', 'mega', 'jago', 'seabank', 'allo', 'superbank', 'linkaja',
+const SVG_LOGOS = ['bca', 'bri', 'mandiri', 'bni', 'btn', 'bsi', 'cimb', 'danamon', 'permata', 'ocbc', 'panin', 'mega', 'jago', 'seabank', 'allo', 'superbank', 'linkaja', 'gopay', 'ovo', 'dana'];
+/** Beberapa logo hanya tersedia sebagai PNG */
+const PNG_LOGOS: string[] = ['maybank', 'neo', 'linebank', 'krom', 'kredivo'];
+/** id → nama file di public/logos */
+export const LOGO_FILES = new Map<string, string>([
+    ...SVG_LOGOS.map(id => [id, `${id}.svg`] as [string, string]),
+    ...PNG_LOGOS.map(id => [id, `${id}.png`] as [string, string]),
 ]);
 
 export const KIND_LABEL: Record<InstitutionKind, string> = {

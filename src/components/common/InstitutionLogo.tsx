@@ -17,7 +17,8 @@ const SIZES = {
 /** Logo bank/e-wallet: file resmi jika tersedia, selain itu lencana warna brand + singkatan. */
 export const InstitutionLogo = ({ institution, size = 'md', className }: InstitutionLogoProps) => {
     const [failed, setFailed] = useState(false);
-    const hasFile = LOGO_FILES.has(institution.id) && !failed;
+    const file = LOGO_FILES.get(institution.id);
+    const hasFile = Boolean(file) && !failed;
 
     return (
         <span
@@ -28,7 +29,7 @@ export const InstitutionLogo = ({ institution, size = 'md', className }: Institu
             style={hasFile ? undefined : { background: institution.bg, color: institution.fg }}
         >
             {hasFile ? (
-                <img src={`/logos/${institution.id}.svg`} alt="" className="w-full h-full object-contain p-0.5" loading="lazy" onError={() => setFailed(true)} />
+                <img src={`/logos/${file}`} alt="" className="w-full h-full object-contain p-0.5" loading="lazy" onError={() => setFailed(true)} />
             ) : (
                 institution.short
             )}
