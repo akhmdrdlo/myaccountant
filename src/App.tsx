@@ -502,6 +502,7 @@ function App() {
       onFabClick={() => handleOpenForm()}
       onOpenNotifications={() => openView(drafts.length ? 'inbox' : 'notifikasi')}
       pendingCount={drafts.length}
+      onOpenAi={AI_ENABLED && view !== 'ai_advisor' ? () => openFeature('ai_advisor') : undefined}
     >
       <Toaster richColors closeButton position="top-center" />
 

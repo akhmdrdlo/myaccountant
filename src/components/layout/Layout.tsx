@@ -1,6 +1,7 @@
 import React from 'react';
 import { BottomNav } from './BottomNav';
 import { TopBar } from './TopBar';
+import { AiFab } from './AiFab';
 
 interface LayoutProps {
     children: React.ReactNode;
@@ -9,15 +10,19 @@ interface LayoutProps {
     onFabClick?: () => void;
     onOpenNotifications?: () => void;
     pendingCount?: number;
+    /** Diisi bila AI aktif dan layar Tanya AI sedang tidak terbuka */
+    onOpenAi?: () => void;
 }
 
-export const Layout = ({ children, activeTab = 'home', onTabChange = () => { }, onFabClick, onOpenNotifications, pendingCount }: LayoutProps) => {
+export const Layout = ({ children, activeTab = 'home', onTabChange = () => { }, onFabClick, onOpenNotifications, pendingCount, onOpenAi }: LayoutProps) => {
     return (
         <div className="min-h-screen bg-rp-canvas max-w-md mx-auto relative flex flex-col md:border-x md:border-rp-line">
             <TopBar onOpenNotifications={onOpenNotifications} pendingCount={pendingCount} />
-            <main className="flex-1 pb-28 px-4 pt-4">
+            {/* Ruang ekstra di bawah supaya tombol Tanya AI tidak menutupi isi terakhir */}
+            <main className={`flex-1 px-4 pt-4 ${onOpenAi ? 'pb-44' : 'pb-28'}`}>
                 {children}
             </main>
+            {onOpenAi && <AiFab onClick={onOpenAi} />}
             <BottomNav activeTab={activeTab} onTabChange={onTabChange} onFabClick={onFabClick} />
         </div>
     );
