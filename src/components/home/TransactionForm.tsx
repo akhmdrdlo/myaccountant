@@ -284,7 +284,7 @@ export const TransactionForm = ({ isOpen, onClose, initialData, onSubmit, accoun
                             </label>
                         )}
                         <button type="submit" disabled={saving}
-                            className="flex-1 h-12 rounded-xl bg-rp-action hover:bg-rp-action-press text-white font-semibold disabled:opacity-60 active:scale-[0.98] transition">
+                            className="flex-1 h-12 rounded-xl bg-rp-action hover:bg-rp-action-press text-rp-on-action font-semibold disabled:opacity-60 active:scale-[0.98] transition">
                             {saving ? 'Menyimpan…' : type === 'transfer' ? 'Pindahkan' : type === 'adjustment' ? 'Samakan saldo' : 'Simpan'}
                         </button>
                     </div>

@@ -1,3 +1,5 @@
+> **Digantikan oleh `DESIGN.md` (Desember 2026).** Dokumen ini disimpan sebagai riwayat; jangan dijadikan acuan.
+
 # BRANDKIT — Rplanner
 
 > **"Your Cash, Your Control."** Pencatat keuangan pribadi yang tenang, jujur, dan cepat dipakai satu tangan.

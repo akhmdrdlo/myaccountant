@@ -34,7 +34,7 @@ export const BottomNav = ({ activeTab, onTabChange, onFabClick }: BottomNavProps
                     <button
                         onClick={onFabClick}
                         aria-label="Catat transaksi baru"
-                        className="w-14 h-14 rounded-2xl bg-rp-action hover:bg-rp-action-press text-white flex items-center justify-center shadow-rp-2 ring-4 ring-rp-canvas transition-transform active:scale-95"
+                        className="w-14 h-14 rounded-2xl bg-rp-action hover:bg-rp-action-press text-rp-on-action flex items-center justify-center shadow-rp-2 ring-4 ring-rp-canvas transition-transform active:scale-95"
                     >
                         <Plus className="w-7 h-7" strokeWidth={2.5} />
                     </button>

@@ -468,7 +468,7 @@ function App() {
               subtitle="Barang yang sedang kamu tabung"
               onBack={back}
               action={
-                <button onClick={() => handleOpenGoalForm()} className="h-11 px-4 rounded-xl bg-rp-action hover:bg-rp-action-press text-white text-sm font-semibold">
+                <button onClick={() => handleOpenGoalForm()} className="h-11 px-4 rounded-xl bg-rp-action hover:bg-rp-action-press text-rp-on-action text-sm font-semibold">
                   Tambah
                 </button>
               }
@@ -516,7 +516,6 @@ function App() {
       onFabClick={() => handleOpenForm()}
       onOpenNotifications={() => openView(drafts.length ? 'inbox' : 'notifikasi')}
       pendingCount={drafts.length}
-      hero={tab === 'home' && !homeView}
       onOpenAi={AI_ENABLED && view !== 'ai_advisor' ? () => openFeature('ai_advisor') : undefined}
     >
       <Toaster richColors closeButton position="top-center" />
@@ -525,6 +524,12 @@ function App() {
         <div key="home" className="rp-stagger">
           <AccountCards onOpenTransactionForm={handleOpenForm} onQuickPay={(category, type) => handleOpenForm({ category, type })} onSetBudget={() => setIsBudgetSettingsOpen(true)} />
 
+          <FinancialSummary
+            onSetPayday={() => setPaydayOpen(true)}
+            onSetBudget={() => setIsBudgetSettingsOpen(true)}
+            onOpenBills={() => openView('deadlines')}
+            onAskAi={AI_ENABLED ? (q) => { sessionStorage.setItem(ADVISOR_PREFILL_KEY, q); openFeature('ai_advisor'); } : undefined}
+          />
           {drafts.length > 0 && (
             <button
               onClick={() => openView('inbox')}
@@ -565,11 +570,6 @@ function App() {
 
           <LegacyQueueCard />
           <DueBillsCard onChanged={refreshData} />
-          <FinancialSummary
-            onSetPayday={() => setPaydayOpen(true)}
-            onSetBudget={() => setIsBudgetSettingsOpen(true)}
-            onAskAi={AI_ENABLED ? (q) => { sessionStorage.setItem(ADVISOR_PREFILL_KEY, q); openFeature('ai_advisor'); } : undefined}
-          />
 
           <section className="mb-6" aria-labelledby="fitur-title">
             <h2 id="fitur-title" className="rp-section-title mb-3">Fitur</h2>

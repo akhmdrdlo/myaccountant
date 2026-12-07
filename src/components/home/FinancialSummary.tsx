@@ -5,6 +5,7 @@ import { computeSafeToSpend } from '../../lib/safeToSpend';
 import { computeBudgetLines, totalLeftToday } from '../../lib/budgetAllowance';
 import { BudgetAllowanceList } from './BudgetAllowanceList';
 import { WhatIfSheet } from './WhatIfSheet';
+import { PeriodLine } from './PeriodLine';
 import { cn, formatRupiah, formatRupiahShort } from '../../lib/utils';
 
 interface FinancialSummaryProps {
@@ -14,10 +15,12 @@ interface FinancialSummaryProps {
     onSetBudget?: () => void;
     /** Buka Tanya AI dengan pertanyaan soal jatah (tidak diisi bila AI mati) */
     onAskAi?: (question: string) => void;
+    /** Buka layar Tagihan dari jalur gajian */
+    onOpenBills?: () => void;
 }
 
 /** Kartu utama beranda: berapa yang aman dibelanjakan hari ini sampai gajian berikutnya. */
-export const FinancialSummary = ({ onSetPayday, onSetBudget, onAskAi }: FinancialSummaryProps) => {
+export const FinancialSummary = ({ onSetPayday, onSetBudget, onAskAi, onOpenBills }: FinancialSummaryProps) => {
     const {
         transactions, subscriptions, installments, debts, budgets, period, payday,
         monthlyIncome, monthlyExpense, getAccountBalances, goals,
@@ -46,6 +49,7 @@ export const FinancialSummary = ({ onSetPayday, onSetBudget, onAskAi }: Financia
 
     return (
         <section aria-labelledby="safe-title" className="mb-6 space-y-3">
+            <PeriodLine period={period} upcoming={s.upcoming} onOpen={onOpenBills} />
             <div className="rp-card p-5">
                 <div className="flex items-start justify-between gap-3">
                     <div>

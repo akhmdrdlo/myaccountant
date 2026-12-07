@@ -6,7 +6,7 @@ export const AiFab = ({ onClick }: { onClick: () => void }) => (
         <button
             onClick={onClick}
             aria-label="Tanya AI soal keuanganmu"
-            className="pointer-events-auto flex items-center gap-2 h-12 pl-3.5 pr-4 rounded-full bg-blue-800 text-white text-sm font-semibold shadow-[0_8px_24px_-8px_rgba(11,60,122,.45)] ring-1 ring-white/10 active:scale-95 transition-transform duration-150 motion-reduce:transition-none"
+            className="pointer-events-auto flex items-center gap-2 h-12 pl-3.5 pr-4 rounded-full bg-rp-rail dark:bg-rp-surface-2 dark:border dark:border-rp-line text-white text-sm font-semibold shadow-rp-2 active:scale-95 transition-transform duration-150 motion-reduce:transition-none"
         >
             <Sparkles className="w-5 h-5" aria-hidden />
             Tanya AI

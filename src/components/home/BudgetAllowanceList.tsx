@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { ChevronDown, Repeat } from 'lucide-react';
 import type { BudgetLine } from '../../lib/budgetAllowance';
-import { categoryIcon } from '../../lib/categoryIcons';
+import { lineFor } from '../../lib/lines';
+import { LineBadge } from '../common/LineBadge';
 import { cn, formatRupiah } from '../../lib/utils';
 
 const SHOWN = 4;
@@ -15,14 +16,11 @@ export const BudgetAllowanceList = ({ lines }: { lines: BudgetLine[] }) => {
         <div className="mt-4">
             <ul className="space-y-2.5">
                 {visible.map(l => {
-                    const Icon = categoryIcon(l.category);
                     const over = l.leftToday < 0;
                     const pct = l.perDay > 0 ? Math.min(100, (l.spentToday / l.perDay) * 100) : l.spentToday > 0 ? 100 : 0;
                     return (
                         <li key={l.category} className="flex items-center gap-3">
-                            <span className="w-8 h-8 shrink-0 rounded-lg bg-rp-surface-2 text-rp-royal flex items-center justify-center">
-                                <Icon className="w-4 h-4" />
-                            </span>
+                            <LineBadge category={l.category} />
                             <span className="flex-1 min-w-0">
                                 <span className="flex items-baseline justify-between gap-2">
                                     <span className="flex items-center gap-1 text-sm font-medium text-rp-ink truncate">
@@ -34,10 +32,10 @@ export const BudgetAllowanceList = ({ lines }: { lines: BudgetLine[] }) => {
                                     </span>
                                 </span>
                                 <span className="mt-1 block h-1.5 rounded-full bg-rp-surface-2 overflow-hidden" aria-hidden>
-                                    <span className={cn('block h-full rounded-full', over ? 'bg-rp-out' : pct > 80 ? 'bg-rp-warn' : 'bg-rp-royal')} style={{ width: `${pct}%` }} />
+                                    <span className={cn('block h-full rounded-full', over && 'bg-rp-out')} style={{ width: `${pct}%`, background: over ? undefined : lineFor(l.category).color }} />
                                 </span>
                                 <span className="mt-0.5 block text-xs text-rp-ink-2 rp-num">
-                                    {over ? 'Kelewat hari ini' : 'Sisa hari ini'} · jatah {formatRupiah(l.perDay)}/hari
+                                    {over ? 'Kelewat hari ini.' : 'Sisa hari ini.'} Jatah {formatRupiah(l.perDay)} per hari
                                 </span>
                             </span>
                         </li>

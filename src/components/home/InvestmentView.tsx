@@ -84,7 +84,7 @@ export const InvestmentView = () => {
             </section>
 
             <div className="flex gap-2">
-                <button onClick={() => setDraft(emptyDraft())} className="flex-1 h-11 rounded-xl bg-rp-action hover:bg-rp-action-press text-white text-sm font-semibold flex items-center justify-center gap-1.5">
+                <button onClick={() => setDraft(emptyDraft())} className="flex-1 h-11 rounded-xl bg-rp-action hover:bg-rp-action-press text-rp-on-action text-sm font-semibold flex items-center justify-center gap-1.5">
                     <Plus className="w-4 h-4" /> Tambah aset
                 </button>
                 <button onClick={refreshPrices} disabled={refreshing} className="h-11 px-4 rounded-xl bg-rp-surface-2 text-rp-royal text-sm font-semibold flex items-center gap-1.5 disabled:opacity-60">

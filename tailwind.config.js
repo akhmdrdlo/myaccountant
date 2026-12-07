@@ -1,5 +1,5 @@
 /** @type {import('tailwindcss').Config} */
-// Palet Rplanner (lihat docs/BRANDKIT.md).
+// Palet Rplanner, dunia "Papan Petunjuk Stasiun" (lihat DESIGN.md).
 // Skala bawaan Tailwind (blue, green, red, amber, orange, gray) sengaja ditimpa
 // dengan turunan warna brand, supaya komponen lama ikut konsisten.
 const v = (name) => `rgb(var(--rp-${name}) / <alpha-value>)`;
@@ -10,7 +10,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Plus Jakarta Sans Variable"', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        sans: ['"Overpass Variable"', 'Overpass', 'system-ui', 'sans-serif'],
       },
       colors: {
         rp: {
@@ -24,6 +24,9 @@ export default {
           mist: v('mist'),
           action: v('action'),
           'action-press': v('action-press'),
+          'on-action': v('on-action'),
+          rail: v('rail'),
+          'rail-2': v('rail-2'),
           in: v('in'),
           'in-soft': v('in-soft'),
           out: v('out'),
@@ -36,7 +39,7 @@ export default {
         },
         blue: {
           50: '#EEF5FD', 100: '#DCEAFB', 200: '#BCD6F6', 300: '#8DB9EF', 400: '#5A97E6',
-          500: '#2F74DF', 600: '#1F5FDB', 700: '#174BB0', 800: '#12408F', 900: '#0B3270', 950: '#071F47',
+          500: '#1A7FC6', 600: '#0062AA', 700: '#004F8C', 800: '#0E1B2C', 900: '#0B1624', 950: '#070E18',
         },
         green: {
           50: '#E9F7F0', 100: '#CDEEDD', 200: '#9FDDBE', 300: '#6BC79C', 400: '#34B07A',
@@ -60,8 +63,8 @@ export default {
         },
       },
       boxShadow: {
-        'rp-1': '0 1px 2px rgba(11, 60, 122, 0.06)',
-        'rp-2': '0 8px 24px -8px rgba(11, 60, 122, 0.25)',
+        'rp-1': '0 1px 2px rgba(14, 27, 44, 0.08)',
+        'rp-2': '0 10px 28px -10px rgba(14, 27, 44, 0.35)',
       },
     },
   },

@@ -50,7 +50,7 @@ export const AiMemoryView = ({ onBack }: { onBack: () => void }) => {
                         onKeyDown={e => e.key === 'Enter' && submit()}
                         placeholder={KINDS.find(k => k.id === kind)?.hint}
                         className="flex-1 h-11 px-3 rounded-xl bg-rp-canvas border border-rp-line text-sm text-rp-ink placeholder:text-rp-ink-2" />
-                    <button onClick={submit} aria-label="Simpan catatan" className="w-11 h-11 shrink-0 rounded-xl bg-rp-action text-white flex items-center justify-center">
+                    <button onClick={submit} aria-label="Simpan catatan" className="w-11 h-11 shrink-0 rounded-xl bg-rp-action text-rp-on-action flex items-center justify-center">
                         <Plus className="w-5 h-5" />
                     </button>
                 </div>
@@ -107,7 +107,7 @@ const MemoryRow = ({ note, onToggle, onSave, onDelete }: RowProps) => {
                         aria-label="Ubah catatan"
                         className="flex-1 min-w-0 h-11 px-3 rounded-xl bg-rp-canvas border border-rp-line text-sm text-rp-ink" />
                     <button onClick={() => setDraft(null)} aria-label="Batal" className="w-11 h-11 shrink-0 rounded-xl text-rp-ink-2 hover:bg-rp-surface-2 flex items-center justify-center"><X className="w-5 h-5" /></button>
-                    <button onClick={save} aria-label="Simpan perubahan" className="w-11 h-11 shrink-0 rounded-xl bg-rp-action text-white flex items-center justify-center"><Check className="w-5 h-5" /></button>
+                    <button onClick={save} aria-label="Simpan perubahan" className="w-11 h-11 shrink-0 rounded-xl bg-rp-action text-rp-on-action flex items-center justify-center"><Check className="w-5 h-5" /></button>
                 </div>
             </li>
         );

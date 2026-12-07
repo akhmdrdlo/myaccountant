@@ -58,7 +58,7 @@ export const KebutuhanView = ({ transactions, budgets, onOpenSettings, onBack }:
                     <Sliders className="w-8 h-8 mx-auto text-rp-ink-2" />
                     <p className="mt-3 font-semibold text-rp-ink">Belum ada budget</p>
                     <p className="mt-1 text-sm text-rp-ink-2">Tentukan batas belanja per kategori, nanti Rplanner mengingatkan saat hampir habis.</p>
-                    <button onClick={onOpenSettings} className="mt-4 h-11 px-4 rounded-xl bg-rp-action text-white text-sm font-semibold">Atur budget</button>
+                    <button onClick={onOpenSettings} className="mt-4 h-11 px-4 rounded-xl bg-rp-action text-rp-on-action text-sm font-semibold">Atur budget</button>
                 </div>
             ) : (
                 <>

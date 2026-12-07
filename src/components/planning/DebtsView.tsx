@@ -46,7 +46,7 @@ export const DebtsView = ({ onBack, onChanged, onRecordTransaction }: DebtsViewP
                 subtitle="Pinjam-meminjam dengan teman dan keluarga"
                 onBack={onBack}
                 action={
-                    <button onClick={() => setEditing('new')} className="h-11 px-4 rounded-xl bg-rp-action hover:bg-rp-action-press text-white text-sm font-semibold flex items-center gap-1.5">
+                    <button onClick={() => setEditing('new')} className="h-11 px-4 rounded-xl bg-rp-action hover:bg-rp-action-press text-rp-on-action text-sm font-semibold flex items-center gap-1.5">
                         <Plus className="w-4 h-4" /> Catat
                     </button>
                 }

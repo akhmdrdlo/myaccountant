@@ -37,7 +37,7 @@ export const MonthlyReportView = ({ onBack }: { onBack: () => void }) => {
             <div className="print:hidden">
                 <SubviewHeader title="Laporan bulanan" subtitle="Simpan sebagai PDF lewat tombol cetak" onBack={onBack}
                     action={
-                        <button onClick={() => window.print()} className="h-11 px-4 rounded-xl bg-rp-action hover:bg-rp-action-press text-white text-sm font-semibold flex items-center gap-1.5">
+                        <button onClick={() => window.print()} className="h-11 px-4 rounded-xl bg-rp-action hover:bg-rp-action-press text-rp-on-action text-sm font-semibold flex items-center gap-1.5">
                             <Printer className="w-4 h-4" /> PDF
                         </button>
                     } />

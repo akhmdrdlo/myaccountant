@@ -138,7 +138,7 @@ const DraftCard = ({ draft, accounts, onConfirm, onDismiss }: {
                         const ok = await onConfirm(draft, { category, account });
                         if (!ok) setSaving(false);
                     }}
-                    className="flex-1 h-11 rounded-xl bg-rp-action hover:bg-rp-action-press disabled:opacity-60 text-white text-sm font-semibold flex items-center justify-center gap-1.5"
+                    className="flex-1 h-11 rounded-xl bg-rp-action hover:bg-rp-action-press disabled:opacity-60 text-rp-on-action text-sm font-semibold flex items-center justify-center gap-1.5"
                 >
                     <Check className="w-4 h-4" /> {saving ? 'Menyimpan…' : 'Simpan'}
                 </button>

@@ -79,7 +79,7 @@ export const PrimaryButton = ({ children, disabled, onClick, type = 'button' }: 
     type?: 'button' | 'submit';
 }) => (
     <button type={type} onClick={onClick} disabled={disabled}
-        className="w-full h-12 rounded-xl bg-rp-action hover:bg-rp-action-press text-white font-semibold disabled:opacity-60 transition">
+        className="w-full h-12 rounded-xl bg-rp-action hover:bg-rp-action-press text-rp-on-action font-semibold disabled:opacity-60 transition">
         {children}
     </button>
 );

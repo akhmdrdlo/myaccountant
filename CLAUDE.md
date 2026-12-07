@@ -3,7 +3,8 @@
 Aplikasi pencatat keuangan pribadi (pemasukan, pengeluaran, transfer, budget, langganan, wishlist, investasi) berbentuk PWA mobile-first untuk pengguna Indonesia.
 
 ## Source of Truth
-- Brand & visual: @docs/BRANDKIT.md
+- Visual: @DESIGN.md (dunia "Papan Petunjuk Stasiun"; docs/BRANDKIT.md sudah digantikan)
+- Produk: @PRODUCT.md
 - Aturan wajib: @docs/rules.md
 
 ## Tech Stack

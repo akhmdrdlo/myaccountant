@@ -190,7 +190,7 @@ export const AiAdvisorView = ({ onBack, onRecord }: AiAdvisorViewProps) => {
                                     setRecord(null);
                                     setMessages(m => [...m, { role: 'assistant', content: ok ? `Tercatat: **${formatRupiah(record.amount)}** ${record.category} dari ${record.account}.` : 'Gagal menyimpan. Coba lagi atau catat lewat tombol tambah.' }]);
                                 }}
-                                className="flex-1 h-11 rounded-xl bg-rp-action hover:bg-rp-action-press text-white text-sm font-semibold"
+                                className="flex-1 h-11 rounded-xl bg-rp-action hover:bg-rp-action-press text-rp-on-action text-sm font-semibold"
                             >
                                 Catat
                             </button>
@@ -240,7 +240,7 @@ export const AiAdvisorView = ({ onBack, onRecord }: AiAdvisorViewProps) => {
                     className="flex-1 h-12 px-4 rounded-xl bg-rp-surface border border-rp-line text-sm text-rp-ink placeholder:text-rp-ink-2"
                 />
                 <button type="submit" disabled={!input.trim() || thinking} aria-label="Kirim"
-                    className="w-12 h-12 rounded-xl bg-rp-action hover:bg-rp-action-press text-white flex items-center justify-center disabled:opacity-50">
+                    className="w-12 h-12 rounded-xl bg-rp-action hover:bg-rp-action-press text-rp-on-action flex items-center justify-center disabled:opacity-50">
                     <Send className="w-5 h-5" />
                 </button>
             </form>

@@ -59,7 +59,7 @@ export const AppLock = ({ children, quickAdd }: AppLockProps) => {
             {failed && <p className="mt-4 text-sm text-rp-out">Belum berhasil. Ketuk ikon untuk coba lagi.</p>}
             {quickAdd && (
                 <button onClick={() => setAdding(true)}
-                    className="mt-8 w-full max-w-xs h-12 rounded-xl bg-rp-action hover:bg-rp-action-press text-white font-semibold flex items-center justify-center gap-2 active:scale-95 transition">
+                    className="mt-8 w-full max-w-xs h-12 rounded-xl bg-rp-action hover:bg-rp-action-press text-rp-on-action font-semibold flex items-center justify-center gap-2 active:scale-95 transition">
                     <Plus className="w-5 h-5" /> Catat cepat tanpa buka kunci
                 </button>
             )}

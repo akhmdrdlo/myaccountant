@@ -17,7 +17,7 @@ Aturan wajib untuk siapa pun (manusia atau AI) yang mengubah kode Rplanner.
 4. Teks notifikasi/email mentah tidak disimpan lebih lama dari yang diperlukan untuk parsing; simpan hasil parse saja.
 
 ## C. UI
-1. Ikuti `docs/BRANDKIT.md`. Warna hanya dari token `rp-*`; dilarang kelas warna mentah Tailwind (`text-purple-600`, `bg-pink-50`, …) di komponen baru.
+1. Ikuti `DESIGN.md`. Warna hanya dari token `rp-*`; dilarang kelas warna mentah Tailwind (`text-purple-600`, `bg-pink-50`, …) di komponen baru.
 2. Teks informasi minimal 12px; target sentuh minimal 44×44px; kontras teks ≥ 4.5:1 di mode terang dan gelap.
 3. Setiap layar data punya 4 keadaan: loading (skeleton), kosong (dengan aksi), error (dengan coba lagi), dan terisi.
 4. Tidak ada UI untuk fitur yang belum berfungsi. Pakai feature flag dan sembunyikan.

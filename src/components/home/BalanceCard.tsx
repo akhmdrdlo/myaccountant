@@ -48,14 +48,14 @@ interface BalanceCardProps {
     breakdown?: { cash: number; bank: number };
 }
 
-/** Saldo di atas latar gradien beranda (lihat Layout hero): pemilih dompet, saldo, pita pintasan Budget. */
+/** Panel saldo seperti papan petunjuk: tinta solid, angka besar putih, pita pintasan Budget berwarna jalur. */
 export const BalanceCard = ({ name, balance, loading, visible, onToggleVisible, picker, onSetBudget, breakdown }: BalanceCardProps) => {
     const shown = useCountUp(balance);
     return (
-        <section aria-label={`Saldo ${name}`} className="rp-enter relative z-20 text-white">
+        <section aria-label={`Saldo ${name}`} className="rp-enter relative z-20 rounded-2xl bg-rp-rail text-white shadow-rp-2">
 
             <div className="relative flex">
-                <div className="flex-1 min-w-0 py-2 pr-3">
+                <div className="flex-1 min-w-0 p-5 pr-3">
                     <div className="flex items-center justify-between gap-2">
                         {picker}
                         <button onClick={onToggleVisible} aria-label={visible ? 'Sembunyikan saldo' : 'Tampilkan saldo'} aria-pressed={visible}
@@ -85,7 +85,7 @@ export const BalanceCard = ({ name, balance, loading, visible, onToggleVisible, 
                 {/* Pita samping seperti kantong kartu: pintasan atur budget */}
                 {onSetBudget && (
                     <button onClick={onSetBudget} aria-label="Atur budget"
-                        className="rp-press my-2 w-14 shrink-0 rounded-2xl bg-[#CFE8F7] text-[#0B3C7A] flex flex-col items-center justify-center gap-1.5 text-xs font-bold leading-tight">
+                        className="rp-press m-3 ml-0 w-14 shrink-0 rounded-xl bg-rp-royal text-white dark:text-rp-rail flex flex-col items-center justify-center gap-1.5 text-xs font-bold leading-tight">
                         <PieChart className="w-5 h-5" />
                         Budget
                     </button>

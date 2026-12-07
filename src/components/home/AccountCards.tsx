@@ -71,7 +71,7 @@ export const AccountCards = ({ onOpenTransactionForm, onQuickPay, onSetBudget }:
                 <RoundAction icon={LayoutGrid} label="Fitur" highlight onClick={() => document.getElementById('fitur-title')?.scrollIntoView({ behavior: 'smooth', block: 'start' })} />
             </div>
             {onQuickPay && (
-                <div className="mt-8 flex gap-2 overflow-x-auto scrollbar-hide -mx-4 px-4">
+                <div className="mt-3 flex gap-2 overflow-x-auto scrollbar-hide -mx-4 px-4">
                     <Chip icon={Coffee} label="Makan" onClick={() => onQuickPay('Makan Weekday', 'expense')} />
                     <Chip icon={ShoppingBag} label="Jajan" onClick={() => onQuickPay('Jajan/Hobi', 'expense')} />
                     <Chip icon={Zap} label="Utilitas" onClick={() => onQuickPay('Utilitas', 'expense')} />
@@ -98,12 +98,11 @@ const WalletOption = ({ name, balance, visible, active, onPick, logo }: {
 
 const RoundAction = ({ icon: Icon, label, highlight, onClick }: { icon: LucideIcon; label: string; highlight?: boolean; onClick: () => void }) => (
     <button onClick={onClick} className="rp-press flex flex-col items-center gap-1.5">
-        {/* Di atas latar gradien beranda: lingkaran terang, label putih */}
-        <span className={cn('w-14 h-14 rounded-full flex items-center justify-center shadow-[0_6px_16px_-6px_rgba(0,0,0,.35)]',
-            highlight ? 'bg-[#CFE8F7] text-[#0B3C7A]' : 'bg-white text-[#1F5FDB]')}>
+        <span className={cn('w-14 h-14 rounded-2xl flex items-center justify-center border',
+            highlight ? 'bg-rp-mist border-transparent text-rp-royal' : 'bg-rp-surface border-rp-line text-rp-ink shadow-rp-1')}>
             <Icon className="w-[22px] h-[22px]" strokeWidth={2.2} />
         </span>
-        <span className="text-xs font-semibold text-white">{label}</span>
+        <span className="text-xs font-semibold text-rp-ink">{label}</span>
     </button>
 );
 

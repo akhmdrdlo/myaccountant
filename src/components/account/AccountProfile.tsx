@@ -306,7 +306,7 @@ const CategorySheet = ({ expense, income, onChange, onClose }: {
                 </ul>
                 <form onSubmit={add} className="flex gap-2 pt-3">
                     <input value={name} onChange={e => setName(e.target.value)} placeholder="Kategori baru" className="flex-1 h-11 px-3 rounded-xl bg-rp-canvas border border-rp-line text-sm text-rp-ink" />
-                    <button type="submit" aria-label="Tambah kategori" className="w-11 h-11 rounded-xl bg-rp-action text-white flex items-center justify-center"><Plus className="w-5 h-5" /></button>
+                    <button type="submit" aria-label="Tambah kategori" className="w-11 h-11 rounded-xl bg-rp-action text-rp-on-action flex items-center justify-center"><Plus className="w-5 h-5" /></button>
                 </form>
             </div>
         </>

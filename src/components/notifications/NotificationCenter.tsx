@@ -134,7 +134,7 @@ export const NotificationCenter = ({ onBack, onCreateDraft }: NotificationCenter
                             onClick={togglePush}
                             disabled={busy}
                             className={cn('flex-1 h-11 rounded-xl text-sm font-semibold transition disabled:opacity-60',
-                                pushOn ? 'border border-rp-line text-rp-ink' : 'bg-rp-action hover:bg-rp-action-press text-white')}
+                                pushOn ? 'border border-rp-line text-rp-ink' : 'bg-rp-action hover:bg-rp-action-press text-rp-on-action')}
                         >
                             {pushOn ? 'Matikan di perangkat ini' : 'Aktifkan notifikasi'}
                         </button>

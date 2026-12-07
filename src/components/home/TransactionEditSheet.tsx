@@ -136,7 +136,7 @@ export const TransactionEditSheet = ({ transaction, pair, accounts, onClose, onS
                         <Trash2 className="w-5 h-5" />
                     </button>
                     <button onClick={save} disabled={busy || pending}
-                        className="flex-1 h-12 rounded-xl bg-rp-action hover:bg-rp-action-press text-white font-semibold disabled:opacity-60">
+                        className="flex-1 h-12 rounded-xl bg-rp-action hover:bg-rp-action-press text-rp-on-action font-semibold disabled:opacity-60">
                         {busy ? 'Menyimpan…' : 'Simpan perubahan'}
                     </button>
                 </div>

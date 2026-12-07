@@ -31,7 +31,7 @@ export const LegacyQueueCard = () => {
             </div>
             <div className="mt-3 flex gap-2">
                 <button onClick={discard} className="flex-1 h-11 rounded-xl border border-rp-line text-sm font-semibold text-rp-out">Buang</button>
-                <button onClick={() => { claimLegacy(); setItems([]); }} className="flex-1 h-11 rounded-xl bg-rp-action hover:bg-rp-action-press text-white text-sm font-semibold">Kirim ke akunku</button>
+                <button onClick={() => { claimLegacy(); setItems([]); }} className="flex-1 h-11 rounded-xl bg-rp-action hover:bg-rp-action-press text-rp-on-action text-sm font-semibold">Kirim ke akunku</button>
             </div>
         </section>
     );

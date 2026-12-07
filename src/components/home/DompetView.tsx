@@ -36,14 +36,13 @@ export const DompetView = ({ onBack, onChanged }: DompetViewProps) => {
             <SubviewHeader title="Dompet" subtitle={`${rows.length} dompet tercatat`} onBack={onBack}
                 action={
                     <button onClick={() => setTarget({ mode: 'add' })}
-                        className="rp-press h-11 px-4 rounded-xl bg-rp-action hover:bg-rp-action-press text-white text-sm font-semibold flex items-center gap-1.5">
+                        className="rp-press h-11 px-4 rounded-xl bg-rp-action hover:bg-rp-action-press text-rp-on-action text-sm font-semibold flex items-center gap-1.5">
                         <Plus className="w-4 h-4" /> Tambah
                     </button>
                 } />
 
             {/* Ringkasan */}
-            <section className="rp-enter relative overflow-hidden rounded-[22px] p-5 text-white shadow-rp-2 mb-5 bg-[linear-gradient(135deg,#0B3C7A_0%,#14489A_55%,#1F5FDB_100%)]">
-                <div aria-hidden className="absolute -top-16 -right-10 w-56 h-56 rounded-full bg-[radial-gradient(circle,rgba(90,176,228,.5),transparent_65%)]" />
+            <section className="rp-enter relative overflow-hidden rounded-2xl p-5 text-white shadow-rp-2 mb-5 bg-rp-rail">
                 <div className="relative flex items-start justify-between">
                     <div>
                         <p className="text-xs text-white/70">Total saldo</p>
@@ -60,7 +59,7 @@ export const DompetView = ({ onBack, onChanged }: DompetViewProps) => {
                 {positive.length > 0 && totalAssets > 0 && (
                     <div className="relative mt-4">
                         <div className="flex h-2.5 rounded-full overflow-hidden bg-white/15" aria-hidden>
-                            {positive.map(a => <span key={a.name} style={{ width: `${(a.balance / totalAssets) * 100}%`, background: a.inst.bg }} className="h-full border-r border-[#0B3C7A] last:border-0" />)}
+                            {positive.map(a => <span key={a.name} style={{ width: `${(a.balance / totalAssets) * 100}%`, background: a.inst.bg }} className="h-full border-r-2 border-rp-rail last:border-0" />)}
                         </div>
                         <ul className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs text-white/85">
                             {positive.slice(0, 4).map(a => (
