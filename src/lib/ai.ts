@@ -3,6 +3,7 @@ import { FunctionsHttpError } from '@supabase/supabase-js';
 import { supabase } from './supabase';
 import type { Transaction, Budget } from '../types';
 import { formatRupiah } from './utils';
+import { isNeutralCategory } from './period';
 
 export interface AiParsed {
     type: 'income' | 'expense';
@@ -83,7 +84,7 @@ export function buildFinanceSummary(input: {
     goals: { name: string; targetAmount: number; current: number }[];
 }): string {
     const now = new Date();
-    const isReal = (c: string) => !/^(transfer \/ tarik tunai|penyesuaian saldo)$/i.test(c);
+    const isReal = (c: string) => !isNeutralCategory(c);
     const inMonth = (t: Transaction, offset: number) => {
         const d = new Date(t.timestamp);
         const ref = new Date(now.getFullYear(), now.getMonth() - offset, 1);

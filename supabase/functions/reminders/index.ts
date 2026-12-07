@@ -6,6 +6,9 @@ import { aiEnabled, aiWeeklyLine } from '../_shared/ai.ts';
 const CRON_SECRET = Deno.env.get('CRON_SECRET') ?? '';
 const MORNING_HOUR = 8;
 
+// Sama dengan isNeutralCategory di PWA: transfer, penyesuaian, utang-piutang, investasi bukan pengeluaran
+const isRealCategory = (c: string) => !/^(transfer \/ tarik tunai|transfer|penyesuaian saldo|utang-piutang)$|^investasi\b/i.test(c.trim());
+
 function localParts(date: Date, timeZone: string) {
     const parts = Object.fromEntries(
         new Intl.DateTimeFormat('en-CA', {
@@ -29,7 +32,7 @@ Deno.serve(async (req) => {
     for (const userId of userIds) {
         const { data: prefsRow } = await db.from('notification_prefs').select('*').eq('user_id', userId).maybeSingle();
         const prefs = {
-            bill_reminder: true, budget_alert: true, daily_reminder: false, daily_hour: 20, timezone: 'Asia/Jakarta', weekly_summary: true, ai_fallback: true,
+            bill_reminder: true, budget_alert: true, daily_reminder: true, daily_hour: 20, timezone: 'Asia/Jakarta', weekly_summary: true, ai_fallback: true,
             ...(prefsRow ?? {}),
         };
         const t = localParts(now, prefs.timezone);
@@ -74,7 +77,7 @@ Deno.serve(async (req) => {
                 db.from('transactions').select('category, amount').eq('user_id', userId).eq('type', 'expense').gte('timestamp', monthStart),
             ]);
             const spent = new Map<string, number>();
-            for (const tx of txs ?? []) spent.set(tx.category, (spent.get(tx.category) ?? 0) + Number(tx.amount));
+            for (const tx of txs ?? []) if (isRealCategory(tx.category)) spent.set(tx.category, (spent.get(tx.category) ?? 0) + Number(tx.amount));
 
             for (const b of budgets ?? []) {
                 const limit = Number(b.limit);
@@ -98,7 +101,7 @@ Deno.serve(async (req) => {
             const { data: recent } = await db.from('transactions').select('type, category, amount, timestamp')
                 .eq('user_id', userId).gte('timestamp', since);
             const cut = now.getTime() - 7 * 86_400_000;
-            const isReal = (c: string) => !/^(transfer \/ tarik tunai|penyesuaian saldo)$/i.test(c);
+            const isReal = isRealCategory;
             const sum = (fromMs: number, toMs: number, type: string) => (recent ?? [])
                 .filter((r) => r.type === type && isReal(r.category) && +new Date(r.timestamp) >= fromMs && +new Date(r.timestamp) < toMs)
                 .reduce((s, r) => s + Number(r.amount), 0);
@@ -133,16 +136,38 @@ Deno.serve(async (req) => {
             }
         }
 
-        // 4) Pengingat harian kalau hari ini belum ada catatan
-        if (prefs.daily_reminder && t.h === prefs.daily_hour) {
+        // 4) Rekap malam: belum ada catatan → ingatkan; ada → total hari ini + jatah besok per budget
+        if (prefs.daily_reminder && t.h === prefs.daily_hour && await claimOnce(db, userId, `daily:${t.ymd}`)) {
             const dayStart = new Date(Date.UTC(t.y, t.m - 1, t.d) - 7 * 3600_000).toISOString();
-            const { count } = await db.from('transactions').select('id', { count: 'exact', head: true })
-                .eq('user_id', userId).gte('timestamp', dayStart);
-            if (!count && await claimOnce(db, userId, `daily:${t.ymd}`)) {
+            const [{ data: today }, { data: periodTx }, { data: budgets }] = await Promise.all([
+                db.from('transactions').select('type, category, amount').eq('user_id', userId).gte('timestamp', dayStart),
+                db.from('transactions').select('category, amount').eq('user_id', userId).eq('type', 'expense').gte('timestamp', monthStart),
+                db.from('budgets').select('category, limit').eq('user_id', userId),
+            ]);
+            if (!today?.length) {
                 sent += await sendPushToUser(db, userId, {
                     title: 'Hari ini belum ada catatan',
                     body: 'Ada pengeluaran yang belum dicatat? Cuma butuh 10 detik.',
                     url: '/?action=add',
+                    tag: 'daily',
+                });
+            } else {
+                const out = today.filter((r) => r.type === 'expense' && isRealCategory(r.category)).reduce((s, r) => s + Number(r.amount), 0);
+                // Sisa hari periode mulai besok sampai sebelum gajian berikutnya
+                const [ny, nm0] = pm0 === 11 ? [py + 1, 0] : [py, pm0 + 1];
+                const nextPayday = Date.UTC(ny, nm0, clampDay(ny, nm0, payday));
+                const daysLeft = Math.max(1, Math.round((nextPayday - Date.UTC(t.y, t.m - 1, t.d)) / 86_400_000) - 1);
+                const spentCat = new Map<string, number>();
+                for (const r of periodTx ?? []) spentCat.set(r.category, (spentCat.get(r.category) ?? 0) + Number(r.amount));
+                const lines = (budgets ?? [])
+                    .filter((b) => Number(b.limit) > 0 && !b.category.startsWith('Dana Darurat'))
+                    .map((b) => ({ c: b.category, perDay: Math.max(0, Math.floor((Number(b.limit) - (spentCat.get(b.category) ?? 0)) / daysLeft)) }))
+                    .slice(0, 3);
+                const tomorrow = lines.length ? ` Jatah besok: ${lines.map((l) => `${l.c} ${formatRupiah(l.perDay)}`).join(', ')}.` : '';
+                sent += await sendPushToUser(db, userId, {
+                    title: `Hari ini keluar ${formatRupiah(out)}`,
+                    body: `${today.length} catatan hari ini.${tomorrow}`.trim(),
+                    url: '/',
                     tag: 'daily',
                 });
             }

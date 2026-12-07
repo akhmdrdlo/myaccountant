@@ -56,6 +56,8 @@ export interface Budget {
     limit: number;
     color?: string;
     icon?: string;
+    /** sisa budget periode lalu ikut ke periode ini */
+    rollover?: boolean;
 }
 
 export interface Subscription {

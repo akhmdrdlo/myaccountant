@@ -17,7 +17,7 @@ import { GoalForm } from './components/home/GoalForm';
 import { BudgetSettings } from './components/home/BudgetSettings';
 import { SpendingProgress } from './components/home/SpendingProgress';
 import { TransaksiTerbaru } from './components/home/TransaksiTerbaru';
-import { AiAdvisorView } from './components/home/AiAdvisorView';
+import { AiAdvisorView, ADVISOR_PREFILL_KEY } from './components/home/AiAdvisorView';
 import { DompetView } from './components/home/DompetView';
 import { KebutuhanView } from './components/home/KebutuhanView';
 import { TipsView } from './components/home/TipsView';
@@ -549,7 +549,11 @@ function App() {
 
           <LegacyQueueCard />
           <DueBillsCard onChanged={refreshData} />
-          <FinancialSummary onSetPayday={() => setPaydayOpen(true)} />
+          <FinancialSummary
+            onSetPayday={() => setPaydayOpen(true)}
+            onSetBudget={() => setIsBudgetSettingsOpen(true)}
+            onAskAi={AI_ENABLED ? (q) => { sessionStorage.setItem(ADVISOR_PREFILL_KEY, q); openFeature('ai_advisor'); } : undefined}
+          />
 
           <section className="mb-6" aria-labelledby="fitur-title">
             <h2 id="fitur-title" className="rp-section-title mb-3">Fitur</h2>

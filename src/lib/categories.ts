@@ -6,6 +6,7 @@ export const EXPENSE_CATEGORIES = [
     'Utilitas',
     'Kos (Tabungan)',
     'Cicilan',
+    'Investasi', // netral: uang pindah ke aset, tidak dihitung pengeluaran
     'Transfer / Tarik Tunai',
     'Lainnya',
 ];

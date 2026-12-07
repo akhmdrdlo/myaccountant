@@ -1,16 +1,22 @@
 import { useMemo, useState } from 'react';
-import { ArrowDownLeft, ArrowUpRight, CalendarClock, ChevronDown } from 'lucide-react';
+import { ArrowDownLeft, ArrowUpRight, CalendarClock, ChevronDown, PieChart, Sparkles } from 'lucide-react';
 import { useFinanceStore } from '../../store/useFinanceStore';
 import { computeSafeToSpend } from '../../lib/safeToSpend';
+import { computeBudgetLines, totalLeftToday } from '../../lib/budgetAllowance';
+import { BudgetAllowanceList } from './BudgetAllowanceList';
 import { cn, formatRupiah, formatRupiahShort } from '../../lib/utils';
 
 interface FinancialSummaryProps {
     /** Buka pengaturan tanggal gajian */
     onSetPayday?: () => void;
+    /** Buka pengaturan budget per kategori */
+    onSetBudget?: () => void;
+    /** Buka Tanya AI dengan pertanyaan soal jatah (tidak diisi bila AI mati) */
+    onAskAi?: (question: string) => void;
 }
 
 /** Kartu utama beranda: berapa yang aman dibelanjakan hari ini sampai gajian berikutnya. */
-export const FinancialSummary = ({ onSetPayday }: FinancialSummaryProps) => {
+export const FinancialSummary = ({ onSetPayday, onSetBudget, onAskAi }: FinancialSummaryProps) => {
     const {
         transactions, subscriptions, installments, debts, budgets, period, payday,
         monthlyIncome, monthlyExpense, getAccountBalances,
@@ -22,8 +28,18 @@ export const FinancialSummary = ({ onSetPayday }: FinancialSummaryProps) => {
         transactions, subscriptions, installments, debts, budgets, period,
     }), [getAccountBalances, transactions, subscriptions, installments, debts, budgets, period]);
 
-    const over = s.leftToday < 0;
+    const lines = useMemo(() => computeBudgetLines({ budgets, transactions, period, payday }), [budgets, transactions, period, payday]);
+    const byBudget = lines.length > 0;
+    // Dengan budget: jumlah sisa tiap kategori, tapi tidak melebihi uang yang benar-benar bebas
+    const budgetLeft = Math.min(totalLeftToday(lines), Math.max(0, s.free));
+    const capped = byBudget && totalLeftToday(lines) > Math.max(0, s.free);
+    const left = byBudget ? budgetLeft : s.leftToday;
+    const over = left < 0 || (byBudget && budgetLeft === 0 && lines.some(l => l.leftToday < 0));
+    const overCats = lines.filter(l => l.leftToday < 0).map(l => l.category);
     const usedPct = s.perDay > 0 ? Math.min(100, (s.spentToday / s.perDay) * 100) : s.spentToday > 0 ? 100 : 0;
+    const question = overCats.length
+        ? `Kenapa jatah ${overCats.join(', ')} hari ini kelewat, dan bagaimana supaya cukup sampai gajian?`
+        : 'Jatah harianku segini cukup tidak sampai gajian? Kategori mana yang perlu dihemat?';
     const periodPct = (period.dayIndex / period.totalDays) * 100;
 
     return (
@@ -32,10 +48,10 @@ export const FinancialSummary = ({ onSetPayday }: FinancialSummaryProps) => {
                 <div className="flex items-start justify-between gap-3">
                     <div>
                         <h2 id="safe-title" className="text-sm font-medium text-rp-ink-2">
-                            {over ? 'Lewat jatah hari ini' : 'Aman dibelanjakan hari ini'}
+                            {byBudget ? 'Sisa jatah hari ini' : over ? 'Lewat jatah hari ini' : 'Aman dibelanjakan hari ini'}
                         </h2>
                         <p className={cn('mt-1 text-[32px] leading-tight font-bold rp-num', over ? 'text-rp-out' : 'text-rp-ink')}>
-                            {over ? '−' : ''}{formatRupiah(Math.abs(s.leftToday))}
+                            {left < 0 ? '−' : ''}{formatRupiah(Math.abs(left))}
                         </p>
                     </div>
                     <button
@@ -48,6 +64,12 @@ export const FinancialSummary = ({ onSetPayday }: FinancialSummaryProps) => {
                     </button>
                 </div>
 
+                {byBudget ? (
+                    <>
+                        <BudgetAllowanceList lines={lines} />
+                        {capped && <p className="mt-2 text-xs text-rp-warn">Dibatasi saldo: uang bebas tinggal {formatRupiah(Math.max(0, s.free))}, lebih kecil dari total jatah budget.</p>}
+                    </>
+                ) : (
                 <div className="mt-4">
                     <div className="h-2 rounded-full bg-rp-surface-2 overflow-hidden" role="progressbar" aria-valuenow={Math.round(usedPct)} aria-valuemin={0} aria-valuemax={100} aria-label="Pemakaian jatah hari ini">
                         <div className={cn('h-full rounded-full transition-all', over ? 'bg-rp-out' : usedPct > 80 ? 'bg-rp-warn' : 'bg-rp-royal')} style={{ width: `${usedPct}%` }} />
@@ -56,7 +78,20 @@ export const FinancialSummary = ({ onSetPayday }: FinancialSummaryProps) => {
                         <span>Terpakai {formatRupiah(s.spentToday)}</span>
                         <span>Jatah {formatRupiah(s.perDay)}/hari</span>
                     </div>
+                    {onSetBudget && (
+                        <button onClick={onSetBudget} className="mt-3 w-full flex items-center gap-2 min-h-[44px] rounded-xl bg-rp-surface-2 px-3 text-left text-sm text-rp-ink">
+                            <PieChart className="w-4 h-4 text-rp-royal shrink-0" />
+                            <span>Pisahkan jatah makan, jajan, transport: <span className="font-semibold text-rp-royal">atur budget</span></span>
+                        </button>
+                    )}
                 </div>
+                )}
+
+                {onAskAi && (
+                    <button onClick={() => onAskAi(question)} className="mt-3 w-full flex items-center justify-center gap-2 min-h-[44px] rounded-xl border border-rp-line text-sm font-semibold text-rp-royal">
+                        <Sparkles className="w-4 h-4" /> {overCats.length ? 'Tanya AI: kenapa kelewat?' : 'Tanya AI soal jatahku'}
+                    </button>
+                )}
 
                 <button
                     onClick={() => setShowDetail(v => !v)}

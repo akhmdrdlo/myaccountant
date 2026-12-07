@@ -45,4 +45,5 @@ export const inPeriod = (iso: string, p: Period) => {
 
 /** Kategori yang bukan pemasukan/pengeluaran sungguhan */
 export const isNeutralCategory = (category: string) =>
-    /^(transfer \/ tarik tunai|transfer|penyesuaian saldo|utang-piutang|investasi)$/i.test(category.trim());
+    // Investasi = uang pindah ke aset (seperti pindah bank), bukan habis dipakai; "Investasi Saham" dst ikut netral
+    /^(transfer \/ tarik tunai|transfer|penyesuaian saldo|utang-piutang)$|^investasi\b/i.test(category.trim());

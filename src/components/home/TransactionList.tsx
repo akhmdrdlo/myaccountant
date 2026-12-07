@@ -91,8 +91,8 @@ export const TransactionList = ({ transactions, loading, onSelect }: Transaction
 
     const tagTotals = useMemo(() => {
         if (!tagFilter) return null;
-        const out = filteredAndSorted.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0);
-        const inn = filteredAndSorted.filter(t => t.type === 'income').reduce((s, t) => s + t.amount, 0);
+        const out = filteredAndSorted.filter(t => t.type === 'expense' && !isNeutralCategory(t.category)).reduce((s, t) => s + t.amount, 0);
+        const inn = filteredAndSorted.filter(t => t.type === 'income' && !isNeutralCategory(t.category)).reduce((s, t) => s + t.amount, 0);
         return { out, inn, count: filteredAndSorted.length };
     }, [filteredAndSorted, tagFilter]);
 
@@ -290,9 +290,9 @@ export const TransactionList = ({ transactions, loading, onSelect }: Transaction
                             // Calculate Daily Total
                             const dailyTransactions = grouped[dateKey];
                             const dailyIncome = dailyTransactions.reduce((acc, curr) =>
-                                curr.type === 'income' && curr.category !== 'Transfer / Tarik Tunai' ? acc + curr.amount : acc, 0);
+                                curr.type === 'income' && !isNeutralCategory(curr.category) ? acc + curr.amount : acc, 0);
                             const dailyExpense = dailyTransactions.reduce((acc, curr) =>
-                                curr.type === 'expense' && curr.category !== 'Transfer / Tarik Tunai' ? acc + curr.amount : acc, 0);
+                                curr.type === 'expense' && !isNeutralCategory(curr.category) ? acc + curr.amount : acc, 0);
                             const dailyNet = dailyIncome - dailyExpense;
 
                             return (

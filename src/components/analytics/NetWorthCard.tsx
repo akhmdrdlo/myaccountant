@@ -2,13 +2,16 @@ import { useMemo } from 'react';
 import { Area, AreaChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { useFinanceStore } from '../../store/useFinanceStore';
 import { cn, formatRupiah, formatRupiahShort } from '../../lib/utils';
+import { monthKey, useNetWorthHistory, useSaveNetWorth } from '../../hooks/useNetWorthHistory';
 
 /**
  * Kekayaan bersih = saldo dompet + investasi + piutang − utang − sisa cicilan.
- * Riwayat bulanan dihitung dari saldo dompet di akhir tiap bulan (investasi & utang hanya diketahui nilainya sekarang).
+ * Riwayat bulanan memakai nilai tersimpan per akhir bulan (net_worth_snapshots). Bulan sebelum fitur ini ada
+ * diperkirakan dari saldo dompet saat itu + nilai investasi/utang sekarang.
  */
 export const NetWorthCard = () => {
     const { transactions, accounts, investments, debts, installments, getAccountBalances } = useFinanceStore();
+    const saved = useNetWorthHistory();
 
     const data = useMemo(() => {
         const cash = getAccountBalances().reduce((s, a) => s + a.balance, 0);
@@ -24,7 +27,7 @@ export const NetWorthCard = () => {
         const initial = accounts.reduce((s, a) => s + (a.initialBalance || 0), 0);
         const sorted = [...transactions].filter(t => t.status !== 'failed').sort((a, b) => a.timestamp.localeCompare(b.timestamp));
         const today = new Date();
-        const points: { label: string; value: number }[] = [];
+        const points: { label: string; value: number; estimated: boolean }[] = [];
         let idx = 0;
         let running = initial;
         for (let k = 11; k >= 0; k--) {
@@ -35,17 +38,22 @@ export const NetWorthCard = () => {
                 else if (t.type === 'expense') running -= t.amount;
             }
             const isLast = k === 0;
+            const monthStart = new Date(end.getFullYear(), end.getMonth() - 1, 1);
+            const stored = saved.get(monthKey(monthStart));
             points.push({
-                label: new Date(end.getFullYear(), end.getMonth() - 1, 1).toLocaleDateString('id-ID', { month: 'short' }),
-                // Bulan berjalan memakai nilai lengkap; bulan lalu hanya saldo dompet + komponen non-tunai saat ini
-                value: isLast ? now : running + nonCashNow,
+                label: monthStart.toLocaleDateString('id-ID', { month: 'short' }),
+                value: isLast ? now : stored ?? running + nonCashNow,
+                estimated: !isLast && stored === undefined,
             });
         }
         const firstWithData = points.findIndex(p => p.value !== points[0].value);
         const trimmed = firstWithData > 0 ? points.slice(Math.max(0, firstWithData - 1)) : points;
         const prev = trimmed.length > 1 ? trimmed[trimmed.length - 2].value : now;
         return { now, cash, invest, receivable, payable, instLeft, points: trimmed, change: now - prev };
-    }, [transactions, accounts, investments, debts, installments, getAccountBalances]);
+    }, [transactions, accounts, investments, debts, installments, getAccountBalances, saved]);
+
+    useSaveNetWorth({ now: data.now, cash: data.cash, invest: data.invest, liabilities: data.payable + data.instLeft });
+    const hasEstimate = data.points.some(p => p.estimated);
 
     const up = data.change >= 0;
 
@@ -79,6 +87,9 @@ export const NetWorthCard = () => {
                         </AreaChart>
                     </ResponsiveContainer>
                 </div>
+            )}
+            {hasEstimate && data.points.length > 1 && (
+                <p className="mt-1 text-xs text-rp-ink-2">Bulan sebelum pencatatan otomatis dimulai masih perkiraan. Mulai bulan ini nilainya disimpan tiap akhir bulan.</p>
             )}
 
             <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-sm border-t border-dashed border-rp-line pt-3">

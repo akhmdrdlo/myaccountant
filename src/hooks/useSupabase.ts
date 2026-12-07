@@ -124,7 +124,8 @@ export const useSupabase = () => {
                 category: b.category,
                 limit: Number(b.limit),
                 color: b.color || undefined,
-                icon: b.icon || undefined
+                icon: b.icon || undefined,
+                rollover: b.rollover === true
             }));
 
             const subscriptions: Subscription[] = (subscriptionsRes.data || []).map(s => ({
@@ -425,7 +426,8 @@ export const useSupabase = () => {
                     category: b.category,
                     limit: b.limit,
                     color: b.color || null,
-                    icon: b.icon || null
+                    icon: b.icon || null,
+                    ...(b.rollover ? { rollover: true } : {})
                 }));
 
                 const { error: insertError } = await supabase.from('budgets').insert(newBudgets);

@@ -23,7 +23,7 @@ interface Prefs {
 const DEFAULT_PREFS: Prefs = {
     bill_reminder: true,
     budget_alert: true,
-    daily_reminder: false,
+    daily_reminder: true,
     daily_hour: 20,
     auto_confirm: false,
     notify_on_capture: true,
@@ -162,7 +162,7 @@ export const NotificationCenter = ({ onBack, onCreateDraft }: NotificationCenter
                 <Toggle label="Tagihan jatuh tempo besok" hint="Dikirim jam 08.00" checked={prefs.bill_reminder} onChange={v => savePrefs({ bill_reminder: v })} />
                 <Toggle label="Budget kategori hampir habis" hint="Saat terpakai 80% dan 100%" checked={prefs.budget_alert} onChange={v => savePrefs({ budget_alert: v })} />
                 <Toggle label="Ringkasan mingguan" hint="Tiap Senin 08.00, kalimatnya ditulis AI" checked={prefs.weekly_summary} onChange={v => savePrefs({ weekly_summary: v })} />
-                <Toggle label="Belum mencatat hari ini" checked={prefs.daily_reminder} onChange={v => savePrefs({ daily_reminder: v })} />
+                <Toggle label="Rekap malam (atau pengingat kalau belum mencatat)" checked={prefs.daily_reminder} onChange={v => savePrefs({ daily_reminder: v })} />
                 {prefs.daily_reminder && (
                     <label className="flex items-center justify-between text-sm text-rp-ink pl-1">
                         Jam pengingat

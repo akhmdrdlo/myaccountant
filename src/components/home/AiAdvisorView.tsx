@@ -13,6 +13,9 @@ interface AiAdvisorViewProps {
 // Riwayat chat per akun (kunci memuat nama pengguna) dan dihapus saat logout — lihat clearAdvisorChat
 const storageKey = () => `rplanner_advisor_chat:${localStorage.getItem('rplanner_username') ?? 'anon'}`;
 
+/** Pertanyaan yang dikirim otomatis saat layar dibuka dari tombol "Tanya AI" di beranda. */
+export const ADVISOR_PREFILL_KEY = 'rplanner_advisor_prefill';
+
 export function clearAdvisorChat() {
     Object.keys(sessionStorage).filter(k => k.startsWith('rplanner_advisor_chat')).forEach(k => sessionStorage.removeItem(k));
 }
@@ -86,6 +89,17 @@ export const AiAdvisorView = ({ onBack }: AiAdvisorViewProps) => {
             setThinking(false);
         }
     };
+
+    // Sekali saja: kirim pertanyaan titipan dari beranda
+    const prefillSent = useRef(false);
+    useEffect(() => {
+        const q = sessionStorage.getItem(ADVISOR_PREFILL_KEY);
+        if (!q || prefillSent.current) return;
+        prefillSent.current = true;
+        sessionStorage.removeItem(ADVISOR_PREFILL_KEY);
+        send(q);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
 
     return (
         <div className="flex flex-col min-h-[calc(100vh-10rem)]">
