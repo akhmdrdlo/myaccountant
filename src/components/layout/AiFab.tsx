@@ -2,7 +2,7 @@ import { Sparkles } from 'lucide-react';
 
 /** Tombol Tanya AI yang selalu mengambang di atas bar bawah, kanan, di area ibu jari. */
 export const AiFab = ({ onClick }: { onClick: () => void }) => (
-    <div className="fixed inset-x-0 bottom-[calc(5.25rem+env(safe-area-inset-bottom))] z-40 mx-auto max-w-md px-4 flex justify-end pointer-events-none">
+    <div className="print:hidden fixed inset-x-0 bottom-[calc(5.25rem+env(safe-area-inset-bottom))] z-40 mx-auto max-w-md px-4 flex justify-end pointer-events-none">
         <button
             onClick={onClick}
             aria-label="Tanya AI soal keuanganmu"

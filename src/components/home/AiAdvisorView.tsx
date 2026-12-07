@@ -5,9 +5,14 @@ import { SubviewHeader } from '../layout/SubviewHeader';
 import { AiError, aiAdvisor, buildFinanceSummary, type ChatTurn } from '../../lib/ai';
 import { cn } from '../../lib/utils';
 import { looksSensitive, useAiMemory } from '../../hooks/useAiMemory';
+import { looksLikeRecord, parseChatRecord } from '../../lib/chatRecord';
+import type { TransactionInput } from '../../types';
+import { formatRupiah } from '../../lib/utils';
 
 interface AiAdvisorViewProps {
     onBack: () => void;
+    /** Simpan transaksi dari "catat lewat chat" */
+    onRecord?: (tx: TransactionInput) => Promise<boolean>;
 }
 
 // Riwayat chat per akun (kunci memuat nama pengguna) dan dihapus saat logout — lihat clearAdvisorChat
@@ -34,8 +39,9 @@ const SUGGESTIONS = [
     'Kapan wishlist-ku bisa tercapai?',
 ];
 
-export const AiAdvisorView = ({ onBack }: AiAdvisorViewProps) => {
-    const { transactions, budgets, goals, getAccountBalances, getAccountBalance } = useFinanceStore();
+export const AiAdvisorView = ({ onBack, onRecord }: AiAdvisorViewProps) => {
+    const { transactions, budgets, goals, getAccountBalances, getAccountBalance, accounts, expenseCategories, incomeCategories } = useFinanceStore();
+    const [record, setRecord] = useState<TransactionInput | null>(null);
     const [messages, setMessages] = useState<ChatTurn[]>(() => {
         try {
             return JSON.parse(sessionStorage.getItem(storageKey()) ?? '[]');
@@ -64,7 +70,17 @@ export const AiAdvisorView = ({ onBack }: AiAdvisorViewProps) => {
         setInput('');
         setError(null);
         setThinking(true);
+        setRecord(null);
         try {
+            // "makan bakso 25rb pakai gopay" → tawarkan dicatat, bukan dijawab sebagai pertanyaan
+            if (onRecord && looksLikeRecord(q)) {
+                const tx = await parseChatRecord(q, accounts.map(a => a.name), [...(expenseCategories ?? []), ...(incomeCategories ?? [])]);
+                if (tx) {
+                    setMessages([...next, { role: 'assistant', content: 'Mau aku catat seperti ini? Cek dulu ya.' }]);
+                    setRecord(tx);
+                    return;
+                }
+            }
             const summary = buildFinanceSummary({
                 transactions,
                 budgets,
@@ -124,6 +140,7 @@ export const AiAdvisorView = ({ onBack }: AiAdvisorViewProps) => {
                         </div>
                         <p className="mt-1 text-sm text-rp-ink-2">
                             AI membaca ringkasan saldo, budget, wishlist, dan 15 transaksi terakhirmu. Riwayat lengkap tidak dikirim.
+                            {onRecord && <> Bisa juga langsung catat: ketik <span className="font-semibold text-rp-ink">"makan bakso 25rb pakai gopay"</span>.</>}
                         </p>
                         <div className="mt-3 flex flex-col gap-2">
                             {SUGGESTIONS.map(s => (
@@ -150,6 +167,34 @@ export const AiAdvisorView = ({ onBack }: AiAdvisorViewProps) => {
                 {thinking && (
                     <div className="flex justify-start">
                         <div className="rp-card rounded-2xl rounded-bl-md px-4 py-3 text-sm text-rp-ink-2">Sedang membaca catatanmu…</div>
+                    </div>
+                )}
+
+                {record && !thinking && (
+                    <div className="rp-card p-4">
+                        <p className="text-xs font-semibold text-rp-royal">{record.type === 'income' ? 'Pemasukan' : 'Pengeluaran'}</p>
+                        <p className={cn('text-2xl font-bold rp-num', record.type === 'income' ? 'text-rp-in' : 'text-rp-out')}>
+                            {record.type === 'income' ? '+' : '−'}{formatRupiah(record.amount)}
+                        </p>
+                        <dl className="mt-2 grid grid-cols-[auto,1fr] gap-x-3 gap-y-1 text-sm">
+                            <dt className="text-rp-ink-2">Kategori</dt><dd className="text-rp-ink">{record.category}</dd>
+                            <dt className="text-rp-ink-2">Dompet</dt><dd className="text-rp-ink">{record.account}</dd>
+                            <dt className="text-rp-ink-2">Catatan</dt><dd className="text-rp-ink truncate">{record.description}</dd>
+                        </dl>
+                        <div className="mt-3 flex gap-2">
+                            <button onClick={() => setRecord(null)} className="flex-1 h-11 rounded-xl border border-rp-line text-sm font-semibold text-rp-ink-2">Batal</button>
+                            <button
+                                onClick={async () => {
+                                    if (!onRecord) return;
+                                    const ok = await onRecord(record);
+                                    setRecord(null);
+                                    setMessages(m => [...m, { role: 'assistant', content: ok ? `Tercatat: **${formatRupiah(record.amount)}** ${record.category} dari ${record.account}.` : 'Gagal menyimpan. Coba lagi atau catat lewat tombol tambah.' }]);
+                                }}
+                                className="flex-1 h-11 rounded-xl bg-rp-action hover:bg-rp-action-press text-white text-sm font-semibold"
+                            >
+                                Catat
+                            </button>
+                        </div>
                     </div>
                 )}
 

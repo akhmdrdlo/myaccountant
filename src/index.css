@@ -74,6 +74,16 @@
 }
 
 @layer components {
+  /* Lekukan di tepi atas (kartu saldo & tombol aksi): tempat lembar dompet "terselip" seperti buku kas */
+  .rp-notch {
+    -webkit-mask: radial-gradient(circle 18px at 50% -4px, transparent 97%, #000 100%);
+    mask: radial-gradient(circle 18px at 50% -4px, transparent 97%, #000 100%);
+  }
+  .rp-notch-lg {
+    -webkit-mask: radial-gradient(ellipse 56px 16px at 50% 0, transparent 97%, #000 100%);
+    mask: radial-gradient(ellipse 56px 16px at 50% 0, transparent 97%, #000 100%);
+  }
+
   /* Angka uang: digit sejajar */
   .rp-num {
     font-variant-numeric: tabular-nums;

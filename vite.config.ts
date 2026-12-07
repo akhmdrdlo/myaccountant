@@ -52,6 +52,7 @@ export default defineConfig({
         ],
         shortcuts: [
           { name: 'Catat transaksi', short_name: 'Catat', url: '/?action=add', icons: [{ src: 'pwa-192x192.png', sizes: '192x192' }] },
+          { name: 'Tanya AI', short_name: 'Tanya AI', url: '/?view=ai_advisor', icons: [{ src: 'pwa-192x192.png', sizes: '192x192' }] },
           { name: 'Transaksi terdeteksi', short_name: 'Inbox', url: '/?view=inbox', icons: [{ src: 'pwa-192x192.png', sizes: '192x192' }] },
         ],
         // "Bagikan → Rplanner" dari notifikasi bank, SMS, atau email

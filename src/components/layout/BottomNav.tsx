@@ -24,7 +24,7 @@ export const BottomNav = ({ activeTab, onTabChange, onFabClick }: BottomNavProps
     return (
         <nav
             aria-label="Navigasi utama"
-            className="fixed bottom-0 inset-x-0 z-50 bg-rp-surface/95 backdrop-blur border-t border-rp-line pb-safe"
+            className="print:hidden fixed bottom-0 inset-x-0 z-50 bg-rp-surface/95 backdrop-blur border-t border-rp-line pb-safe"
         >
             <div className="max-w-md mx-auto grid grid-cols-5 items-end px-2 pt-1.5">
                 <NavItem item={NAV_ITEMS[0]} activeTab={activeTab} onTabChange={onTabChange} />

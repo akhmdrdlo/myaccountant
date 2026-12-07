@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react';
-import { ArrowDownLeft, ArrowUpRight, CalendarClock, ChevronDown, PieChart, Sparkles } from 'lucide-react';
+import { ArrowDownLeft, ArrowUpRight, CalendarClock, ChevronDown, PieChart, ShoppingCart, Sparkles } from 'lucide-react';
 import { useFinanceStore } from '../../store/useFinanceStore';
 import { computeSafeToSpend } from '../../lib/safeToSpend';
 import { computeBudgetLines, totalLeftToday } from '../../lib/budgetAllowance';
 import { BudgetAllowanceList } from './BudgetAllowanceList';
+import { WhatIfSheet } from './WhatIfSheet';
 import { cn, formatRupiah, formatRupiahShort } from '../../lib/utils';
 
 interface FinancialSummaryProps {
@@ -19,9 +20,10 @@ interface FinancialSummaryProps {
 export const FinancialSummary = ({ onSetPayday, onSetBudget, onAskAi }: FinancialSummaryProps) => {
     const {
         transactions, subscriptions, installments, debts, budgets, period, payday,
-        monthlyIncome, monthlyExpense, getAccountBalances,
+        monthlyIncome, monthlyExpense, getAccountBalances, goals,
     } = useFinanceStore();
     const [showDetail, setShowDetail] = useState(false);
+    const [whatIf, setWhatIf] = useState(false);
 
     const s = useMemo(() => computeSafeToSpend({
         accounts: getAccountBalances(),
@@ -87,6 +89,10 @@ export const FinancialSummary = ({ onSetPayday, onSetBudget, onAskAi }: Financia
                 </div>
                 )}
 
+                <button onClick={() => setWhatIf(true)} className="mt-3 w-full flex items-center justify-center gap-2 min-h-[44px] rounded-xl bg-rp-surface-2 text-sm font-semibold text-rp-ink">
+                    <ShoppingCart className="w-4 h-4 text-rp-royal" /> Kalau beli sesuatu?
+                </button>
+
                 {onAskAi && (
                     <button onClick={() => onAskAi(question)} className="mt-3 w-full flex items-center justify-center gap-2 min-h-[44px] rounded-xl border border-rp-line text-sm font-semibold text-rp-royal">
                         <Sparkles className="w-4 h-4" /> {overCats.length ? 'Tanya AI: kenapa kelewat?' : 'Tanya AI soal jatahku'}
@@ -123,6 +129,7 @@ export const FinancialSummary = ({ onSetPayday, onSetBudget, onAskAi }: Financia
                 <Stat icon={ArrowUpRight} tone="out" label="Keluar periode ini" value={formatRupiahShort(monthlyExpense)} sub={`hari ${period.dayIndex}/${period.totalDays}`} pct={periodPct} />
                 <Stat icon={ArrowDownLeft} tone="in" label="Masuk periode ini" value={formatRupiahShort(monthlyIncome)} sub={period.label} />
             </div>
+            {whatIf && <WhatIfSheet onClose={() => setWhatIf(false)} free={s.free} daysLeft={period.daysLeft} lines={lines} goals={goals} />}
         </section>
     );
 };

@@ -8,6 +8,7 @@ import { Field, MoneyInput, PrimaryButton, Sheet, fieldClass } from '../common/S
 import { cn, formatRupiah, formatRupiahShort } from '../../lib/utils';
 import type { Subscription } from '../../types';
 import { isAutoSubEnabled, setAutoSub } from '../../lib/subscriptions';
+import { RecurringSuggestions } from './RecurringSuggestions';
 
 interface DeadlinesViewProps {
     onBack: () => void;
@@ -71,6 +72,7 @@ export const DeadlinesView = ({ onBack, onOpenView }: DeadlinesViewProps) => {
                 }
             />
 
+            <RecurringSuggestions />
             <AutoSubToggle />
 
             <section className="rp-card p-4 mb-5 flex items-center justify-between">

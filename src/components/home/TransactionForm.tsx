@@ -19,6 +19,8 @@ interface TransactionFormProps {
     onSubmit: (data: TransactionInput) => Promise<boolean>;
     loading?: boolean;
     accounts?: { name: string; balance: number }[];
+    /** Mode catat cepat dari layar kunci: hanya Keluar/Masuk, tanpa menampilkan saldo */
+    quick?: boolean;
 }
 
 type FormType = 'expense' | 'income' | 'transfer' | 'adjustment';
@@ -41,7 +43,7 @@ const KEYWORD_MAP: Record<string, string> = {
 
 const shortLabel = (c: string) => c.replace(' (Tabungan)', '').replace('Transfer / Tarik Tunai', 'Tarik tunai').replace('Makan ', 'Makan ');
 
-export const TransactionForm = ({ isOpen, onClose, initialData, onSubmit, accounts = [] }: TransactionFormProps) => {
+export const TransactionForm = ({ isOpen, onClose, initialData, onSubmit, accounts = [], quick = false }: TransactionFormProps) => {
     const storeAccounts = useFinanceStore(s => s.accounts);
     const storeExpense = useFinanceStore(s => s.expenseCategories);
     const storeIncome = useFinanceStore(s => s.incomeCategories);
@@ -177,7 +179,7 @@ export const TransactionForm = ({ isOpen, onClose, initialData, onSubmit, accoun
                     {/* Kepala: tipe + aksi */}
                     <div className="flex items-center gap-2 px-4 pt-2">
                         <div className="flex-1 grid grid-cols-4 p-1 bg-rp-surface-2 rounded-xl" role="tablist" aria-label="Jenis transaksi">
-                            {TYPES.map(t => (
+                            {(quick ? TYPES.slice(0, 2) : TYPES).map(t => (
                                 <button key={t.id} type="button" role="tab" aria-selected={type === t.id}
                                     onClick={() => { setType(t.id); if (t.id !== type) { setCategory(''); categoryTouched.current = false; } }}
                                     className={cn('h-9 rounded-lg text-[13px] font-semibold transition',

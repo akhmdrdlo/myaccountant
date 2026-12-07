@@ -11,7 +11,7 @@ export const TopBar = ({ onOpenNotifications, pendingCount = 0 }: TopBarProps) =
     const isDarkMode = theme === 'dark';
 
     return (
-        <header className="sticky top-0 z-40 w-full flex justify-between items-center h-14 px-4 bg-rp-surface/95 backdrop-blur border-b border-rp-line">
+        <header className="print:hidden sticky top-0 z-40 w-full flex justify-between items-center h-14 px-4 bg-rp-surface/95 backdrop-blur border-b border-rp-line">
             <div className="flex items-center gap-2">
                 <img src="/banklogo.png" alt="" className="w-7 h-7 object-contain" />
                 <span className="text-lg font-bold tracking-tight text-rp-navy">Rplanner</span>

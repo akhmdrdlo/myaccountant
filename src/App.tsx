@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Toaster, toast } from 'sonner';
-import { TrendingUp, Sliders, Wallet, Sparkles, Target, CalendarClock, CreditCard, HandCoins, Inbox, BellRing, X, CalendarRange, ChevronRight, type LucideIcon } from 'lucide-react';
+import { TrendingUp, Sliders, Wallet, Target, CalendarClock, CreditCard, HandCoins, Inbox, BellRing, X, CalendarRange, ChevronRight, Flame, Users, FileText, type LucideIcon } from 'lucide-react';
 
 import { Layout } from './components/layout/Layout';
 import { SubviewHeader } from './components/layout/SubviewHeader';
@@ -17,6 +17,9 @@ import { GoalForm } from './components/home/GoalForm';
 import { BudgetSettings } from './components/home/BudgetSettings';
 import { SpendingProgress } from './components/home/SpendingProgress';
 import { TransaksiTerbaru } from './components/home/TransaksiTerbaru';
+import { ChallengesView } from './components/planning/ChallengesView';
+import { SplitBillView } from './components/planning/SplitBillView';
+import { MonthlyReportView } from './components/analytics/MonthlyReportView';
 import { AiAdvisorView, ADVISOR_PREFILL_KEY } from './components/home/AiAdvisorView';
 import { DompetView } from './components/home/DompetView';
 import { KebutuhanView } from './components/home/KebutuhanView';
@@ -63,7 +66,9 @@ const FEATURES: { id: string; label: string; icon: LucideIcon }[] = [
   { id: 'goals', label: 'Wishlist', icon: Target },
   { id: 'kebutuhan', label: 'Budget', icon: Sliders },
   { id: 'investasi', label: 'Investasi', icon: TrendingUp },
-  { id: 'ai_advisor', label: 'Tanya AI', icon: Sparkles },
+  { id: 'tantangan', label: 'Tantangan', icon: Flame },
+  { id: 'patungan', label: 'Patungan', icon: Users },
+  { id: 'laporan', label: 'Laporan', icon: FileText },
 ];
 
 const NUDGE_KEY = 'rplanner_push_nudge_dismissed';
@@ -421,7 +426,13 @@ function App() {
       case 'dompet':
         return <DompetView onBack={back} onOpenTransactionForm={() => handleOpenForm()} onChanged={refreshData} />;
       case 'ai_advisor':
-        return <AiAdvisorView onBack={back} />;
+        return <AiAdvisorView onBack={back} onRecord={handleAddTransaction} />;
+      case 'tantangan':
+        return <ChallengesView onBack={back} />;
+      case 'patungan':
+        return <SplitBillView onBack={back} onRecordTransaction={handleAddTransaction} onChanged={refreshData} />;
+      case 'laporan':
+        return <MonthlyReportView onBack={back} />;
       case 'utang':
         return <DebtsView onBack={back} onChanged={refreshData} onRecordTransaction={handleAddTransaction} />;
       case 'cicilan':
@@ -495,7 +506,10 @@ function App() {
   const homeView = tab === 'home' ? renderHomeView() : null;
 
   return (
-    <AppLock>
+    <AppLock quickAdd={close => (
+      <TransactionForm isOpen quick onClose={close}
+        onSubmit={async d => { const ok = await handleAddTransaction(d); if (ok) close(); return ok; }} />
+    )}>
     <Layout
       activeTab={tab}
       onTabChange={setTab}
@@ -559,7 +573,7 @@ function App() {
           <section className="mb-6" aria-labelledby="fitur-title">
             <h2 id="fitur-title" className="rp-section-title mb-3">Fitur</h2>
             <div className="grid grid-cols-4 gap-y-4 gap-x-2">
-              {FEATURES.filter(f => f.id !== 'ai_advisor' || AI_ENABLED).map(({ id, label, icon: Icon }) => (
+              {FEATURES.map(({ id, label, icon: Icon }) => (
                 <button key={id} onClick={() => openFeature(id)} className="flex flex-col items-center gap-1.5 rounded-xl py-1 active:scale-95 transition">
                   <span className="w-12 h-12 rounded-2xl bg-rp-surface border border-rp-line text-rp-royal flex items-center justify-center">
                     <Icon className="w-[22px] h-[22px]" strokeWidth={1.9} />
