@@ -14,10 +14,10 @@ Prinsip:
 
 ### Anti-pola (JANGAN)
 - Grid menu pelangi (tiap ikon beda warna: ungu, pink, teal, kuning…). Ikon fitur memakai satu warna brand.
-- Gradien + blur glow dekoratif (`blur-2xl`, `bg-gradient-to-r from-x/10`) dan kartu glassmorphism.
+- Gradien + blur glow dekoratif (`blur-2xl`, `bg-gradient-to-r from-x/10`) dan kartu glassmorphism. Pengecualian: kartu saldo (lihat §5).
 - Badge "AI" / "NEW" yang menempel di fitur yang belum jalan.
 - Teks di bawah 12px untuk informasi (10px hanya untuk label tab bar).
-- Meniru identitas bank (nama token, warna, atau layout BRImo/BCA/dll). Rplanner punya wajah sendiri.
+- Meniru identitas bank (nama token, warna, atau layout BRImo/BCA/dll). Rplanner punya wajah sendiri. Logo resmi hanya untuk menandai dompet/langganan milik pengguna (`public/logos`, sumber Wikimedia Commons).
 - Emoji sebagai ikon UI; ilustrasi stok; blob 3D.
 
 ## 2. Token Warna
@@ -101,11 +101,11 @@ Palet chart kategori (urut, maksimal 6 lalu "Lainnya" abu-abu): `--rp-navy`, `--
 - Radius: kartu 16px, tombol/input 12px, chip 999px. Satu sistem, jangan campur `rounded-3xl` dengan `rounded-lg` di layar yang sama.
 - Bayangan: hanya dua level. `--rp-shadow-1: 0 1px 2px rgba(11,60,122,.06)` untuk kartu, `--rp-shadow-2: 0 8px 24px -8px rgba(11,60,122,.25)` untuk sheet/FAB.
 - Spasi: kelipatan 4px; padding layar 16px; jarak antar section 24px.
-- Gerak: 150–220ms, `ease-out`. Bottom sheet naik dari bawah; angka saldo boleh count-up sekali saat load. Hormati `prefers-reduced-motion`.
+- Gerak: 150–260ms, `ease-out`. Kelas siap pakai: `.rp-enter` (muncul naik), `.rp-stagger` (anak berurutan), `.rp-press` (tekan mengecil), `.rp-pop` (menu). Bottom sheet naik dari bawah; angka saldo count-up saat berubah. Hormati `prefers-reduced-motion`.
 
 ## 5. Elemen Khas
 
-- **Kartu Saldo "Buku":** latar `--rp-navy` solid dengan potongan diagonal tipis `--rp-royal` di pojok kanan atas (mengulang bentuk logo). Bukan gradien penuh.
+- **Kartu Saldo "Buku":** gradien diagonal navy `#0B3C7A` → royal `#1F5FDB` dengan satu sorot `--rp-sky` lembut di pojok kanan atas dan potongan diagonal tipis (mengulang bentuk logo). Pita samping `--rp-mist` untuk pintasan Budget. Hanya kartu ini yang boleh bergradien. Pemilih dompet berupa dropdown (muat berapa pun jumlah dompet).
 - **Garis Kas:** pemisah antar hari di mutasi berupa garis putus-putus `--rp-line` + tanggal dan subtotal hari itu, seperti buku kas.
 - **Indikator arus:** panah kecil ↑ (in, hijau) / ↓ (out, merah) di samping nominal, selalu disertai tanda `+`/`−` agar tetap terbaca bagi buta warna.
 

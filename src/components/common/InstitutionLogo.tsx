@@ -23,11 +23,12 @@ export const InstitutionLogo = ({ institution, size = 'md', className }: Institu
         <span
             role="img"
             aria-label={institution.name}
-            className={cn('shrink-0 inline-flex items-center justify-center font-extrabold tracking-tight overflow-hidden', SIZES[size], className)}
-            style={hasFile ? { background: '#FFFFFF' } : { background: institution.bg, color: institution.fg }}
+            className={cn('shrink-0 inline-flex items-center justify-center font-extrabold tracking-tight overflow-hidden', SIZES[size], hasFile && 'dark:bg-white/90', className)}
+            // Logo resmi tanpa latar; di mode gelap diberi alas terang tipis supaya logo gelap tetap terbaca
+            style={hasFile ? undefined : { background: institution.bg, color: institution.fg }}
         >
             {hasFile ? (
-                <img src={`/logos/${institution.id}.svg`} alt="" className="w-full h-full object-contain p-1" onError={() => setFailed(true)} />
+                <img src={`/logos/${institution.id}.svg`} alt="" className="w-full h-full object-contain p-0.5" loading="lazy" onError={() => setFailed(true)} />
             ) : (
                 institution.short
             )}

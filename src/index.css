@@ -74,15 +74,21 @@
 }
 
 @layer components {
-  /* Lekukan di tepi atas (kartu saldo & tombol aksi): tempat lembar dompet "terselip" seperti buku kas */
-  .rp-notch {
-    -webkit-mask: radial-gradient(circle 18px at 50% -4px, transparent 97%, #000 100%);
-    mask: radial-gradient(circle 18px at 50% -4px, transparent 97%, #000 100%);
-  }
-  .rp-notch-lg {
-    -webkit-mask: radial-gradient(ellipse 56px 16px at 50% 0, transparent 97%, #000 100%);
-    mask: radial-gradient(ellipse 56px 16px at 50% 0, transparent 97%, #000 100%);
-  }
+  /* ── Gerak (150–260ms, ease-out; dimatikan oleh prefers-reduced-motion di atas) ── */
+  /* Layar / kartu muncul: naik sedikit + memudar */
+  .rp-enter { animation: rp-enter 260ms cubic-bezier(.2, .8, .2, 1) both; }
+  /* Anak-anak muncul berurutan */
+  .rp-stagger > * { animation: rp-enter 260ms cubic-bezier(.2, .8, .2, 1) both; }
+  .rp-stagger > *:nth-child(2) { animation-delay: 40ms; }
+  .rp-stagger > *:nth-child(3) { animation-delay: 80ms; }
+  .rp-stagger > *:nth-child(4) { animation-delay: 120ms; }
+  .rp-stagger > *:nth-child(5) { animation-delay: 160ms; }
+  .rp-stagger > *:nth-child(n+6) { animation-delay: 200ms; }
+  /* Tekan: mengecil halus seperti tombol fisik */
+  .rp-press { transition: transform 150ms cubic-bezier(.2, .8, .2, 1); -webkit-tap-highlight-color: transparent; }
+  .rp-press:active { transform: scale(.95); }
+  /* Menu / popover: membesar dari titik asal */
+  .rp-pop { animation: rp-pop 180ms cubic-bezier(.2, .8, .2, 1) both; transform-origin: top left; }
 
   /* Angka uang: digit sejajar */
   .rp-num {
@@ -108,4 +114,14 @@
 @keyframes rp-sheet {
   from { transform: translateY(24px); opacity: 0; }
   to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes rp-enter {
+  from { transform: translateY(10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes rp-pop {
+  from { transform: scale(.94); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
 }

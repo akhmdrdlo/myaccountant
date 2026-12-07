@@ -67,7 +67,10 @@ export const INSTITUTIONS: Institution[] = [
 ];
 
 /** id institusi yang punya file logo di public/logos/<id>.svg */
-export const LOGO_FILES = new Set<string>([]);
+// Logo resmi dari Wikimedia Commons (public/logos/<id>.svg); sisanya memakai lencana warna
+export const LOGO_FILES = new Set<string>([
+    'bca', 'bri', 'mandiri', 'bni', 'btn', 'cimb', 'danamon', 'ocbc', 'panin', 'mega', 'jago', 'seabank', 'allo', 'superbank', 'linkaja',
+]);
 
 export const KIND_LABEL: Record<InstitutionKind, string> = {
     cash: 'Tunai',

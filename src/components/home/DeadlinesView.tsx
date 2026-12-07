@@ -9,6 +9,7 @@ import { cn, formatRupiah, formatRupiahShort } from '../../lib/utils';
 import type { Subscription } from '../../types';
 import { isAutoSubEnabled, setAutoSub } from '../../lib/subscriptions';
 import { RecurringSuggestions } from './RecurringSuggestions';
+import { BrandLogo } from '../common/BrandLogo';
 
 interface DeadlinesViewProps {
     onBack: () => void;
@@ -103,6 +104,7 @@ export const DeadlinesView = ({ onBack, onOpenView }: DeadlinesViewProps) => {
                                                 onClick={() => (it.sub ? setEditing(it.sub) : KIND_VIEW[it.kind] && onOpenView?.(KIND_VIEW[it.kind]!))}
                                                 className="w-full flex items-center gap-3 p-3.5 text-left hover:bg-rp-surface-2 transition"
                                             >
+                                                <BrandLogo name={it.name} />
                                                 <span className={cn('w-11 h-11 shrink-0 rounded-xl flex flex-col items-center justify-center leading-none',
                                                     days <= 1 ? 'bg-rp-warn-soft text-rp-warn' : 'bg-rp-surface-2 text-rp-royal')}>
                                                     <span className="text-base font-bold rp-num">{it.date.getDate()}</span>

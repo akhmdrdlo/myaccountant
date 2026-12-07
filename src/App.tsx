@@ -520,9 +520,9 @@ function App() {
     >
       <Toaster richColors closeButton position="top-center" />
 
-      {tab === 'home' && (homeView ?? (
-        <>
-          <AccountCards onOpenTransactionForm={handleOpenForm} onQuickPay={(category, type) => handleOpenForm({ category, type })} />
+      {tab === 'home' && (homeView ? <div key={view ?? 'home'} className="rp-enter">{homeView}</div> : (
+        <div key="home" className="rp-stagger">
+          <AccountCards onOpenTransactionForm={handleOpenForm} onQuickPay={(category, type) => handleOpenForm({ category, type })} onSetBudget={() => setIsBudgetSettingsOpen(true)} />
 
           {drafts.length > 0 && (
             <button
@@ -587,11 +587,11 @@ function App() {
           <div className="mb-6">
             <TransaksiTerbaru transactions={transactions} onSelect={setEditingTx} onSeeAll={() => setTab('mutasi')} />
           </div>
-        </>
+        </div>
       ))}
 
       {tab === 'mutasi' && (
-        <div>
+        <div key="mutasi" className="rp-enter">
           <h1 className="text-xl font-bold text-rp-ink mb-4">Mutasi</h1>
           <TransactionList transactions={transactions} loading={storeLoading} onSelect={setEditingTx} />
         </div>

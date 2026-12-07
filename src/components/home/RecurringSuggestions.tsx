@@ -5,6 +5,7 @@ import { useFinanceStore } from '../../store/useFinanceStore';
 import { useSupabase } from '../../hooks/useSupabase';
 import { detectRecurring } from '../../lib/recurring';
 import { formatRupiah } from '../../lib/utils';
+import { BrandLogo } from '../common/BrandLogo';
 
 // Saran yang ditolak tidak ditawarkan lagi (per akun, di perangkat ini)
 const dismissKey = () => `rplanner_recurring_dismissed:${localStorage.getItem('rplanner_user_id') ?? ''}`;
@@ -36,6 +37,7 @@ export const RecurringSuggestions = () => {
             <ul className="mt-2 divide-y divide-rp-line">
                 {guesses.map(g => (
                     <li key={g.key} className="py-2.5 flex items-center gap-3">
+                        <BrandLogo name={g.name} className="w-9 h-9" />
                         <span className="flex-1 min-w-0">
                             <span className="block text-sm font-medium text-rp-ink truncate">{g.name}</span>
                             <span className="block text-xs text-rp-ink-2 rp-num">{formatRupiah(g.amount)} · tiap tgl {g.billingDate} · {g.months} bulan</span>
